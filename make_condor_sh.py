@@ -29,7 +29,7 @@ def trim_dir(indir, searchword, splitter="/"):
 cwd = os.getcwd() #current working directory (place script is executed from)
 work_dir   = cwd
 CMSSW_dir  = trim_dir(cwd, "src")
-output_dir = "/eos/user/l/lportale/VBFparkingNtuples"
+output_dir = "/eos/user/a/azaza/VBFparkingNtuples"
 
 era = args.era
 version = args.version
@@ -55,14 +55,15 @@ command = f"python3 vbf_ntuples.py --era {era} --version {version} --outdir {out
 
 NanoAOD_files = []
 with open(input_filelist) as f:
-  NanoAOD_files = f.read().splitlines()
+  #NanoAOD_files = f.read().splitlines()
+  NanoAOD_files = [line.split()[-1] for line in f if line.strip()]
 
 job_file_name = f"condor_jobs_{era}_{version}.sh"
 SCRAM_ARCH = "el9_amd64_gcc12"
 with open(job_file_name, "w") as job_file:
   print("#!/bin/sh", file=job_file)
   print(f"cd {CMSSW_dir}", file=job_file)
-  print("export X509_USER_PROXY=/afs/cern.ch/user/l/lportale/x509up_u102305", file=job_file)
+  print("export X509_USER_PROXY=/afs/cern.ch/user/a/azaza/private/x509up_u126116", file=job_file)
   print("source /cvmfs/cms.cern.ch/cmsset_default.sh", file=job_file)
   print(f"export SCRAM_ARCH={SCRAM_ARCH}", file=job_file)
   print("eval `scramv1 runtime -sh`", file=job_file)

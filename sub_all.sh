@@ -1,5 +1,5 @@
-VERSION="250730_Run25CD_renano"
-ERA=25CD
+VERSION="250812_Run25C_renano"
+ERA=25C
 
 python3 make_condor_sh.py --era ${ERA} --version ${VERSION}
 
