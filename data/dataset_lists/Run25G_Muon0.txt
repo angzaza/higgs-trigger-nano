@@ -1,0 +1,14 @@
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/0fa32a7c-71dd-482c-b1b8-c2c26fc23b0d.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/48905ccc-4dc1-45a4-918e-f84d6311fd5f.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/5c8020bf-ce8d-4b8f-b8f7-026fb9c50ac8.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/70989bf2-f568-4f94-b142-286b67302dbb.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/74080546-6ca8-472f-995e-77006d55fbcd.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/78b79a70-93c0-425a-a0c3-ad03ad744e6f.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/91763af0-541b-4ab9-9421-a14e04336741.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/94fcedc8-d75b-49e4-9f32-06658303486b.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/98b51d2d-b907-4cb7-b976-23305f42f111.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/9d440199-a546-4398-8d98-807b60eb6819.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/a687d293-65e5-4271-95cb-81caeba2f3df.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/c8da95b9-2abb-400e-9ba3-10ceb7b34ecb.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/caea03b1-5134-4fc5-81fd-6a50bbc692f3.root
+/store/relval/CMSSW_15_1_0_patch3/Muon0/NANOAOD/150X_dataRun3_Prompt_v1_RV285_2025G_Data_RelVal_2025G-v2/2580000/ec0b2f3f-fe49-438b-8376-e3b9d8d052cc.root

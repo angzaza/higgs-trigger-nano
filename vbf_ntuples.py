@@ -643,7 +643,7 @@ class TrigBtagAnalysis(Module):
 
 
     def analyze(self, event):
-        met       = Object(event, "MET") if 'Winter' in self.period else Object(event, "PFMET")
+        met       = Object(event, "MET") if ('Winter' in self.period or '23' in self.period) else Object(event, "PFMET")
         PUPPImet  = Object(event, "PuppiMET")
         hlt       = Object(event, "HLT")
         PV        = Object(event, "PV" )
@@ -724,7 +724,8 @@ class TrigBtagAnalysis(Module):
             self.jets_pt[idx]  = ak4jets[idx].pt    
             self.jets_eta[idx] = ak4jets[idx].eta   
             self.jets_phi[idx] = ak4jets[idx].phi
-            self.jets_id[idx]  = float(jetID(ak4jets[idx])) if '25' in self.period else ak4jets[idx].jetId
+            #self.jets_id[idx]  = float(jetID(ak4jets[idx])) if ('25' in self.period or '23' in self.period) else ak4jets[idx].jetId
+            self.jets_id[idx]  = ak4jets[idx].jetId if '24' in self.period else float(jetID(ak4jets[idx])) 
             self.jets_CHF[idx]  = ak4jets[idx].chHEF
             self.jets_rawfactor[idx]  = ak4jets[idx].rawFactor
             self.jets_btagPNetB[idx]       = ak4jets[idx].btagPNetB
@@ -821,25 +822,24 @@ class TrigBtagAnalysis(Module):
         self.passVBFele[0]     = hlt_accept(triggers["VBFele"][0])
         self.passVBFphot[0]    = hlt_accept(triggers["VBFphot"][0])
         self.passVBFtau[0]     = 0 if "25" in self.period else hlt_accept(triggers["VBFtau"][0])
-        self.passVBFtauPNet[0] = hlt_accept(triggers["VBFtauPNet"][0])
-        self.passVBFditau[0]     = 0 if "25" in self.period else hlt_accept(triggers["VBFditau"][0])
-        self.passVBFditauPNet[0] = hlt_accept(triggers["VBFditauPNet"][0])
+        self.passVBFtauPNet[0] = 0 if "23" in self.period else hlt_accept(triggers["VBFtauPNet"][0])
+        self.passVBFditau[0]     = 0 if ("25" in self.period or "23" in self.period) else hlt_accept(triggers["VBFditau"][0])
+        self.passVBFditauPNet[0] = 0 if "23" in self.period else hlt_accept(triggers["VBFditauPNet"][0])
 
         self.passVBFmet_old_2j[0]  = 0#hlt_accept("DiJet110_35_Mjj650_PFMET110")
         self.passVBFmet_old_3j[0]  = 0#hlt_accept("TripleJet110_35_35_Mjj650_PFMET110")
   
-        self.passHHparking[0]     = hlt_accept("PFHT250_QuadPFJet25_PNet2BTagMean0p55")
-        self.passHHparking_ref[0] = hlt_accept("PFHT250_QuadPFJet25")
-        self.passHHparking_tau[0] = hlt_accept("PFHT250_QuadPFJet25_PNet1BTag0p20_PNet1Tauh0p50")
-        self.passHHparking_tauref1[0] = hlt_accept("IsoMu24_eta2p1_PFHT250_QuadPFJet25_PNet1Tauh0p50")
-        self.passHHparking_tauref2[0] = hlt_accept("IsoMu24_eta2p1_PFHT250_QuadPFJet25")
+        self.passHHparking[0]     = hlt_accept("PFHT280_QuadPFJet30_PNet2BTagMean0p55") if "23" in self.period else hlt_accept("PFHT250_QuadPFJet25_PNet2BTagMean0p55")
+        self.passHHparking_ref[0] = hlt_accept("PFHT280_QuadPFJet30") if "23" in self.period else hlt_accept("PFHT250_QuadPFJet25")
+        self.passHHparking_tau[0] = 0 if "23" in self.period else hlt_accept("PFHT250_QuadPFJet25_PNet1BTag0p20_PNet1Tauh0p50")
+        self.passHHparking_tauref1[0] = 0 if "23" in self.period else hlt_accept("IsoMu24_eta2p1_PFHT250_QuadPFJet25_PNet1Tauh0p50")
+        self.passHHparking_tauref2[0] = 0 if "23" in self.period else hlt_accept("IsoMu24_eta2p1_PFHT250_QuadPFJet25")
         
         if '25' in self.period:
             self.passHHparking_tau25[0] = hlt_accept("L1HT200_QuadPFJet20_PNet1BTag0p50_PNet1Tauh0p50")
             self.passHHparking_tau25ref1[0] = hlt_accept("IsoMu24_eta2p1_L1HT200_QuadPFJet25_PNet1Tauh0p50")
             self.passHHparking_tau25ref2[0] = hlt_accept("IsoMu24_eta2p1_L1HT200_QuadPFJet25")
 
-        
         self.passDiphotonMVA[0] = 0 #0 if event.run < 380963 else hlt_accept("DiphotonMVA14p25_Mass90") ### FIXME: different paths for 24 & 25
 
         
@@ -963,7 +963,7 @@ if __name__ == "__main__":
     parser.add_argument('--era', default = '24B',
                         choices = ['23C','23D',
                                    '24','24B','24C','24D','24E','24F','24G','24H','24I','24ABC',
-                                   '25B','25C','25BC','25D','25CD',
+                                   '25B','25C','25BC','25D','25CD', '25E', '25F', '25G',
                                    'Winter23', 'Winter24']) # more to be added
     parser.add_argument('--input', default = '/store/data/Run2023C/Muon0/NANOAOD/PromptNanoAODv12_v2-v2/2820000/c4f41a7d-89c6-46dc-bad4-e83ab5ea39ed.root') # ~50k evts
     parser.add_argument('--outdir', default = './')
@@ -978,7 +978,9 @@ if __name__ == "__main__":
     histFile = f"{args.outdir}/histos_{args.era}_{args.version}_{args.id}.root"
 
     golden_json={
-        "23C": './data/golden_json/Cert_Collisions2023_eraC_367095_368224_Golden.json',
+        #"23C": './data/golden_json/Cert_Collisions2023_eraC_367095_368224_Golden.json',
+        "23C": './data/golden_json/Cert_Collisions2023_366442_370790_Golden.json',
+        "23D": './data/golden_json/Cert_Collisions2023_366442_370790_Golden.json',
         "24B": './data/golden_json/Cert_Collisions2024_eraB_Golden.json',
         "24C": './data/golden_json/Cert_Collisions2024_eraC_Golden.json',
         "24D": './data/golden_json/Cert_Collisions2024_eraD_Golden.json',

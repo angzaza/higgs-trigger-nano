@@ -17,6 +17,7 @@ import argparse
 parser = argparse.ArgumentParser(description='Make condor files.')
 parser.add_argument('--era',     dest='era',     default="24B",     action='store')
 parser.add_argument('--version', dest='version', default="VBFincl", action='store')
+parser.add_argument('--input', dest='input', default="Muon0", action='store') #this is just the extension of the input dataset txt file
 args = parser.parse_args()
 
 def trim_dir(indir, searchword, splitter="/"):
@@ -25,17 +26,24 @@ def trim_dir(indir, searchword, splitter="/"):
   temp = splitter.join(temp[:end+1])
   return temp
 
+era = args.era
+version = args.version
+input_ext = args.input
 
 cwd = os.getcwd() #current working directory (place script is executed from)
 work_dir   = cwd
 CMSSW_dir  = trim_dir(cwd, "src")
-output_dir = "/eos/user/a/azaza/VBFparkingNtuples"
+output_base="/eos/user/a/azaza/VBFparkingNtuples/"
+# Build era/version path
+output_dir = os.path.join(output_base, era, version)
+# Create dirs if they don't exist
+os.makedirs(output_dir, exist_ok=True)
+#output_dir = "/eos/user/a/azaza/VBFparkingNtuples/" + era
 
-era = args.era
-version = args.version
+#version = args.version
 #input_filelist = work_dir + "/Zmu_nano_grouped.tmp.txt" 
-#input_filelist = work_dir + "/data/dataset_lists/Run" + era + "_Muon.txt"
-input_filelist = work_dir + "/data/dataset_lists/Run" + era + "_Muon_renano.txt"
+input_filelist = work_dir + "/data/dataset_lists/Run" + era + "_" + input_ext +".txt"
+#input_filelist = work_dir + "/data/dataset_lists/Run" + era + "_Muon_renano.txt"
 
 
 print()
